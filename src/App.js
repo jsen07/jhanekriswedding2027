@@ -10,6 +10,9 @@ import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import RsvpProcess from "./components/RsvpProcess";
 
+// import { db } from "./firebase";
+// import { guestList } from "./utils/guestlist";
+
 import OnMountAnimation from "./components/OnMountAnimation";
 import React, { useEffect, useState } from "react";
 
@@ -25,7 +28,17 @@ const preloadAssets = [Flower2, Flower3, GreenFlower, FlowerCorner];
 function AppContent() {
   const [showSplash, setShowSplash] = useState(true);
 
+  // const uploadGuestList = async () => {
+  //   try {
+  //     await db.ref("guestList").set(guestList);
+  //     console.log("Guest list uploaded!");
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
+
   useEffect(() => {
+    // uploadGuestList();
     const timer = setTimeout(() => setShowSplash(false), 2000);
     return () => clearTimeout(timer);
   }, []);

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { db } from "../firebase";
-import GuestDetails from "./GuestDetails";
+// import GuestDetails from "./GuestDetails";
+import GuestDetails2 from "./GuestDetails2";
 import Attendance from "./Attendance";
 import MealDetails from "./MealDetails";
 import AddGuest from "./AddGuest";
@@ -82,7 +83,7 @@ const RsvpProcess = () => {
   const totalSteps = 5;
 
   return (
-    <div className="min-h-screen py-8 px-4">
+    <div className="flex h-dvh flex-col  py-4 overflow-hidden">
       {step <= totalSteps && (
         <div className="mb-10 flex justify-center gap-3">
           {[1, 2, 3, 4, 5].map((item) => (
@@ -97,7 +98,7 @@ const RsvpProcess = () => {
       )}
 
       {step === 1 && (
-        <GuestDetails
+        <GuestDetails2
           guest={currentGuest}
           updateGuest={updateCurrentGuest}
           next={() => setStep(2)}
