@@ -27,12 +27,12 @@ const timeline = [
       "Kris proposed to Jhane on Christmas day surrounded by family and loved ones, the beginning of our engagement chapter.",
     photo: proposal,
   },
-  {
-    date: "2027",
-    title: "Our Wedding Day",
-    description: "Wedding dayy",
-    photo: Couple,
-  },
+  // {
+  //   date: "2027",
+  //   title: "Our Wedding Day",
+  //   description: "Join us on the 7",
+  //   photo: Couple,
+  // },
 ];
 
 const Story = () => {

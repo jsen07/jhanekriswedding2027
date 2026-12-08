@@ -97,9 +97,9 @@ const Details = () => {
       </section>
 
       {/* Order of the Day */}
-      <div className="bg-white/45 mx-auto max-w-6xl p-10 backdrop-blur-sm sm:p-8 lg:p-10 mt-10">
+      <div className="bg-white/45 mx-auto max-w-6xl px-8 pt-10 backdrop-blur-sm sm:p-8 lg:p-10 mt-10">
         <div className="mb-8 text-center flex flex-col">
-          <h3 className="font-tangerine text-5xl text-[#676b57] sm:text-6xl">
+          <h3 className="font-tangerine text-7xl text-[#676b57]">
             Order of the Day
           </h3>
 
