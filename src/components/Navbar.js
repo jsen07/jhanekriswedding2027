@@ -20,9 +20,9 @@ const Navbar = () => {
         </a> */}
 
         <div className="hidden items-center gap-8 md:flex">
-          <a href="#gallery" className="nav-link">
+          {/* <a href="#gallery" className="nav-link">
             Donate
-          </a>
+          </a> */}
 
           <a href="#details" className="nav-link">
             Details

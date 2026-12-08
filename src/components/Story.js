@@ -3,27 +3,35 @@ import storyborder from "../assets/07397740e5e379825087a8b71720ecff.webp";
 import whiteflower from "../assets/whiteflower.webp";
 import Couple from "../assets/KrisAndJhane.webp";
 import RevealSection from "./RevealSection";
+import firstMeeting from "../assets/Timeline/first-meeting.jpg";
+import firstAdventure from "../assets/Timeline/first-adventure.jpg";
+import proposal from "../assets/Timeline/the-proposal.jpg";
 
 const timeline = [
   {
     date: "2019",
     title: "The First Meeting",
-    description: "The beginning.",
+    description: "Jhane taking me to try Sushi for the first time at Kyoto.",
+    photo: firstMeeting,
   },
   {
     date: "2021",
     title: "Our First Adventure",
-    description: "The middle",
+    description: "We went to Llandudno in Wales when Jhane got her first car.",
+    photo: firstAdventure,
   },
   {
     date: "2025",
     title: "The Proposal",
-    description: "Somwhere.",
+    description:
+      "Kris proposed to Jhane on Christmas day surrounded by family and loved ones, the beginning of our engagement chapter.",
+    photo: proposal,
   },
   {
     date: "2027",
     title: "Our Wedding Day",
     description: "Wedding dayy",
+    photo: Couple,
   },
 ];
 
@@ -97,7 +105,7 @@ const Story = () => {
 
                 {/* Photo Placeholder */}
                 <div className="md:flex md:w-1/2 md:items-center md:justify-center">
-                  {index === 2 ? (
+                  {index === 3 ? (
                     <div className="relative w-[380px] sm:w-[420px] lg:w-[560px] 2xl:w-[650px] aspect-square">
                       {/* Photo */}
                       <div className="absolute inset-0 flex items-center justify-center">
@@ -116,7 +124,11 @@ const Story = () => {
                     </div>
                   ) : (
                     <div className="mx-6 aspect-square w-full max-w-xs rounded-3xl bg-white/90 backdrop-blur-sm shadow-lg shadow-[#676b57]/5 flex items-center justify-center text-[#8e8f7c]">
-                      Photo Here
+                      <img
+                        src={item.photo}
+                        alt="Kris & Jhane"
+                        className="h-[100%] w-[100%] rounded-xl object-cover"
+                      />
                     </div>
                   )}
                 </div>

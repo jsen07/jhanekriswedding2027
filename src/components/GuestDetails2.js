@@ -130,10 +130,7 @@ const GuestDetails2 = ({ guest, updateGuest, next, back }) => {
   }, [keyboardOpen]);
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="flex-1 flex-col px-4 border relative"
-    >
+    <form onSubmit={handleSubmit} className="max-w-6xl flex-col px-4 relative">
       <p className="text-center text-xs uppercase tracking-[0.4em] text-[#8e8f7c]">
         Guest Details
       </p>
@@ -141,6 +138,10 @@ const GuestDetails2 = ({ guest, updateGuest, next, back }) => {
       <h2 className="mt-4 text-center font-tangerine text-5xl leading-none text-[#676b57]">
         Tell Us Who You Are
       </h2>
+
+      <p className="mx-auto mt-6 max-w-md text-center text-sm leading-7 text-[#676b57]/70">
+        Please enter the name of the guest you are completing this RSVP for.
+      </p>
 
       {/* <p className="mx-auto mt-6 max-w-md text-center text-sm leading-7 text-[#676b57]/70">
         Begin typing your name and select it from the guest list.
@@ -255,8 +256,7 @@ const GuestDetails2 = ({ guest, updateGuest, next, back }) => {
         type="submit"
         disabled={!canContinue}
         className={`
-    fixed z-30
-    right-4
+    relative z-30
     transition-all duration-300
     rounded-full px-8 py-4
     text-xs uppercase tracking-[0.25em]

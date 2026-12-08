@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { db } from "../firebase";
-// import GuestDetails from "./GuestDetails";
-import GuestDetails2 from "./GuestDetails2";
+import GuestDetails from "./GuestDetails";
+// import GuestDetails2 from "./GuestDetails2";
 import Attendance from "./Attendance";
 import MealDetails from "./MealDetails";
 import AddGuest from "./AddGuest";
@@ -83,69 +83,71 @@ const RsvpProcess = () => {
   const totalSteps = 5;
 
   return (
-    <div className="flex h-dvh flex-col  py-4 overflow-hidden">
-      {step <= totalSteps && (
-        <div className="mb-10 flex justify-center gap-3">
-          {[1, 2, 3, 4, 5].map((item) => (
-            <div
-              key={item}
-              className={`h-2 rounded-full transition-all duration-500 ${
-                step >= item ? "w-10 bg-[#D6C27A]" : "w-2 bg-[#D6C27A]/30"
-              }`}
-            />
-          ))}
-        </div>
-      )}
+    <div className="h-dvh py-4 overflow-hidden">
+      <div className="max-w-2xl mx-auto">
+        {step <= totalSteps && (
+          <div className="mb-10 flex justify-center gap-3">
+            {[1, 2, 3, 4, 5].map((item) => (
+              <div
+                key={item}
+                className={`h-2 rounded-full transition-all duration-500 ${
+                  step >= item ? "w-10 bg-[#D6C27A]" : "w-2 bg-[#D6C27A]/30"
+                }`}
+              />
+            ))}
+          </div>
+        )}
 
-      {step === 1 && (
-        <GuestDetails2
-          guest={currentGuest}
-          updateGuest={updateCurrentGuest}
-          next={() => setStep(2)}
-          back={currentGuestIndex > 0 ? () => setStep(4) : undefined}
-        />
-      )}
+        {step === 1 && (
+          <GuestDetails
+            guest={currentGuest}
+            updateGuest={updateCurrentGuest}
+            next={() => setStep(2)}
+            back={currentGuestIndex > 0 ? () => setStep(4) : undefined}
+          />
+        )}
 
-      {step === 2 && (
-        <Attendance
-          guest={currentGuest}
-          updateGuest={updateCurrentGuest}
-          next={handleAttendanceNext}
-          back={() => setStep(1)}
-        />
-      )}
+        {step === 2 && (
+          <Attendance
+            guest={currentGuest}
+            updateGuest={updateCurrentGuest}
+            next={handleAttendanceNext}
+            back={() => setStep(1)}
+          />
+        )}
 
-      {step === 3 && (
-        <MealDetails
-          guest={currentGuest}
-          updateGuest={updateCurrentGuest}
-          next={() => setStep(4)}
-          back={() => setStep(2)}
-        />
-      )}
+        {step === 3 && (
+          <MealDetails
+            guest={currentGuest}
+            updateGuest={updateCurrentGuest}
+            next={() => setStep(4)}
+            back={() => setStep(2)}
+          />
+        )}
 
-      {step === 4 && (
-        <AddGuest
-          currentGuest={currentGuest}
-          addAnotherGuest={addAnotherGuest}
-          review={() => setStep(5)}
-          back={() => setStep(currentGuest.attending ? 3 : 2)}
-        />
-      )}
+        {step === 4 && (
+          <AddGuest
+            currentGuest={currentGuest}
+            addAnotherGuest={addAnotherGuest}
+            review={() => setStep(5)}
+            back={() => setStep(currentGuest.attending ? 3 : 2)}
+          />
+        )}
 
-      {step === 5 && (
-        <Review
-          guests={guests}
-          editGuest={(index) => {
-            setCurrentGuestIndex(index);
-            setStep(1);
-          }}
-          submit={submitRsvp}
-          back={() => setStep(4)}
-        />
-      )}
+        {step === 5 && (
+          <Review
+            guests={guests}
+            editGuest={(index) => {
+              setCurrentGuestIndex(index);
+              setStep(1);
+            }}
+            submit={submitRsvp}
+            back={() => setStep(4)}
+          />
+        )}
 
-      {step === 6 && <ThankYou />}
+        {step === 6 && <ThankYou />}
+      </div>
     </div>
   );
 };
