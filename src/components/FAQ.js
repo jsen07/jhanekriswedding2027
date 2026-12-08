@@ -100,7 +100,7 @@ const FAQ = () => {
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="flex w-full items-center justify-between py-6 md:p-6 text-left"
                 >
-                  <h3 className="text-md text-[#676b57] font-light">
+                  <h3 className="text-sm lg:text-md text-[#676b57] font-light">
                     {faq.question}
                   </h3>
 
@@ -117,7 +117,7 @@ const FAQ = () => {
                     isOpen ? "max-h-60 border-b border-[#676b57]/10" : "max-h-0"
                   }`}
                 >
-                  <p className="px-6 py-5 leading-7 text-sm text-[#676b57]/75">
+                  <p className="py-5 md:px-6 leading-7 text-sm text-[#676b57]/75">
                     {faq.answer}
                   </p>
                 </div>
